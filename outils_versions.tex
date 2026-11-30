@@ -91,3 +91,6 @@
 \renewcommand{\consigne}[3]{\Needspace{12\baselineskip}\consigne@orig{#1}{#2}{#3}}
 \newcommand{\collerici}{\ifenseignant\else\acoller@file\gdef\acoller@file{}\fi}
 \makeatother
+
+% Encadré « Astuce » (même style que les remarques de mathbook)
+\DefineNewBoxLikeRem{astuce}{Astuce}{orange}{white}{ugq}
