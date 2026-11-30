@@ -99,10 +99,16 @@
 %   « À coller dans le cahier de cours ».
 \makeatletter
 \gdef\acoller@file{}
+% Réduction des figures TikZ dans les blocs « à coller » (version élève)
+\newcommand{\echelleacoller}{0.8}
+% Figures avec yscale=2 : le texte des nœuds reste non déformé une fois réduit
+\tikzset{compenseyscale/.style={}}
 \newcommand{\acollerbloc}[2]{%
 	\par\medskip
 	\begin{mdframed}[style=acollerstyle,
 		frametitle={\ding{34}\enspace À coller dans le cahier de cours\enspace\ding{34}\hfill #1}]
+		\tikzset{every picture/.append style={scale=\echelleacoller,every node/.append style={transform shape}},
+			compenseyscale/.style={every node/.append style={yscale=0.5}}}%
 		#2
 	\end{mdframed}\par}
 \NewEnviron{acoller}[1]{%
