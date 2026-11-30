@@ -10,6 +10,46 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \usepackage{environ}
 \usepackage{needspace}
+\usepackage{mdframed}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Encadrés compacts (mdframed) : un trait de couleur à gauche, un fond
+% clair, un titre court ; les encadrés peuvent se couper entre deux pages.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mdfdefinestyle{tled}{%
+	topline=false,bottomline=false,rightline=false,leftline=true,
+	linewidth=2.5pt,
+	innertopmargin=3pt,innerbottommargin=4pt,
+	innerleftmargin=6pt,innerrightmargin=6pt,
+	leftmargin=0pt,rightmargin=0pt,
+	skipabove=5pt,skipbelow=4pt,
+	frametitleaboveskip=3pt,frametitlebelowskip=1pt,
+	frametitlefont=\small\bfseries\fontfamily{ugq}\selectfont}
+\mdfdefinestyle{acollerstyle}{%
+	style=tled,leftline=true,topline=true,bottomline=true,rightline=true,
+	linewidth=0.6pt,linecolor=black!70,backgroundcolor=white,
+	frametitlebackgroundcolor=black!8,frametitlefontcolor=black,
+	innertopmargin=4pt,nobreak=true}
+% \boitetled{environnement}{Titre}{couleur} : (re)définit un environnement
+% avec un argument optionnel ajouté au titre ([s] pour le pluriel,
+% [ : titre] pour une méthode).
+\makeatletter
+\newcommand{\boitetled}[3]{%
+	\@ifundefined{#1}{}{\expandafter\let\csname #1\endcsname\relax
+		\expandafter\let\csname end#1\endcsname\relax}%
+	\newenvironment{#1}[1][]{%
+		\begin{mdframed}[style=tled,linecolor=#3,backgroundcolor=#3!7,
+			frametitle={#2##1},frametitlefontcolor=#3!80!black]%
+			\setlist{topsep=2pt,itemsep=1pt,parsep=0pt,partopsep=0pt}}%
+		{\end{mdframed}}}
+\makeatother
+\boitetled{definition}{Définition}{blue!70!black}
+\boitetled{propriete}{Propriété}{red!70!black}
+\boitetled{exemple}{Exemple}{teal!70!black}
+\boitetled{remarque}{Remarque}{orange!80!black}
+\boitetled{remark}{Remarque}{orange!80!black}
+\boitetled{methode}{Méthode}{violet!80!black}
+\boitetled{astuce}{Astuce}{orange!90!black}
+\renewcommand{\breakbox}{}
 % Pas d'étirement vertical entre les consignes pour remplir la page
 \raggedbottom
 
@@ -22,13 +62,10 @@
 %   enseignant : encadré « Corrigé » ; élève : rien (pas d'espace de réponse).
 \NewEnviron{corrigeprof}[1][6]{%
 	\ifenseignant
-	\begin{tcolorbox}[enhanced,breakable,sharp corners,
-		colback=green!4!white,colframe=green!45!black,
-		title={\bfseries\fontfamily{ugq}\selectfont Corrigé},fonttitle=\small,
-		left=2mm,right=2mm,top=1mm,bottom=1mm,
-		before skip=2mm,after skip=3mm]
+	\begin{mdframed}[style=tled,linecolor=green!50!black,backgroundcolor=green!5,
+		frametitle={Corrigé},frametitlefontcolor=green!40!black]
 		\BODY
-	\end{tcolorbox}%
+	\end{mdframed}%
 	\else
 	\lignesreponse{#1}%
 	\fi}
@@ -36,25 +73,19 @@
 % Démonstration d'une propriété : uniquement dans la version enseignant.
 \NewEnviron{preuve}{%
 	\ifenseignant
-	\begin{tcolorbox}[enhanced,breakable,sharp corners,
-		colback=gray!5!white,colframe=gray!60!black,
-		title={\bfseries\fontfamily{ugq}\selectfont Démonstration},fonttitle=\small,
-		left=2mm,right=2mm,top=1mm,bottom=1mm,
-		before skip=2mm,after skip=3mm]
+	\begin{mdframed}[style=tled,linecolor=gray!70!black,backgroundcolor=gray!6,
+		frametitle={Démonstration},frametitlefontcolor=gray!70!black]
 		\BODY\hfill$\square$
-	\end{tcolorbox}%
+	\end{mdframed}%
 	\fi}
 
 % Remarque pédagogique : uniquement dans la version enseignant.
 \NewEnviron{noteprof}{%
 	\ifenseignant
-	\begin{tcolorbox}[enhanced,breakable,sharp corners,
-		colback=blue!4!white,colframe=blue!50!black,
-		title={\bfseries\fontfamily{ugq}\selectfont Remarque pédagogique},fonttitle=\small,
-		left=2mm,right=2mm,top=1mm,bottom=1mm,
-		before skip=2mm,after skip=3mm]
+	\begin{mdframed}[style=tled,linecolor=blue!55!black,backgroundcolor=blue!4,
+		frametitle={Remarque pédagogique},frametitlefontcolor=blue!55!black]
 		\small\BODY
-	\end{tcolorbox}%
+	\end{mdframed}%
 	\fi}
 
 % Mention de la version dans l'en-tête de page
@@ -70,14 +101,10 @@
 \gdef\acoller@file{}
 \newcommand{\acollerbloc}[2]{%
 	\par\medskip
-	\begin{tcolorbox}[enhanced,sharp corners,
-		colback=white,colframe=black!70,
-		borderline={0.8pt}{0pt}{black!70,dashed},boxrule=0pt,
-		title={\ding{34}\enspace À coller dans le cahier de cours\enspace\ding{34}\hfill #1},
-		fonttitle=\small\bfseries\fontfamily{ugq}\selectfont,colbacktitle=black!8,coltitle=black,
-		left=2mm,right=2mm,top=2mm,bottom=2mm]
+	\begin{mdframed}[style=acollerstyle,
+		frametitle={\ding{34}\enspace À coller dans le cahier de cours\enspace\ding{34}\hfill #1}]
 		#2
-	\end{tcolorbox}\par}
+	\end{mdframed}\par}
 \NewEnviron{acoller}[1]{%
 	\ifenseignant
 	\BODY
@@ -92,5 +119,3 @@
 \newcommand{\collerici}{\ifenseignant\else\acoller@file\gdef\acoller@file{}\fi}
 \makeatother
 
-% Encadré « Astuce » (même style que les remarques de mathbook)
-\DefineNewBoxLikeRem{astuce}{Astuce}{orange}{white}{ugq}
