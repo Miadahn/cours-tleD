@@ -114,8 +114,20 @@
 	\acoller@tmp
 	\fi}
 % Éviter qu'une consigne soit coupée en bas de page
+% Version élève : chaque consigne / activité est insécable (minipage), pour
+% pouvoir être découpée proprement ; version enseignant : Needspace seulement.
 \let\consigne@orig\consigne
-\renewcommand{\consigne}[3]{\Needspace{12\baselineskip}\consigne@orig{#1}{#2}{#3}}
+\let\activity@orig\activity
+\newcommand{\blocinsecable}[1]{%
+	\par\addvspace{4pt}\noindent\begin{minipage}{\linewidth}#1\end{minipage}\par\addvspace{4pt}}
+\renewcommand{\consigne}[3]{%
+	\ifenseignant\Needspace{12\baselineskip}\consigne@orig{#1}{#2}{#3}%
+	\else\blocinsecable{\consigne@orig{#1}{#2}{#3}}\fi}
+\renewcommand{\activity}[3]{%
+	\ifenseignant\activity@orig{#1}{#2}{#3}%
+	\else\blocinsecable{\activity@orig{#1}{#2}{#3}}\fi}
+% Version élève : aucun encadré ne se coupe entre deux pages.
+\ifenseignant\else\mdfapptodefinestyle{tled}{nobreak=true}\fi
 \newcommand{\collerici}{\ifenseignant\else\acoller@file\gdef\acoller@file{}\fi}
 \makeatother
 
