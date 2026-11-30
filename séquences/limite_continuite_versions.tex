@@ -39,6 +39,17 @@ La limite \limite{x}{0}{\f{\sin x}{x}=1} est admise (elle s'obtient géométriqu
 	\item $\f{\cos x-1}{x}=-x\times\f{1-\cos x}{x^2}$, donc \limite{x}{0}{\f{\cos x-1}{x}=0\times\f{1}{2}=0}.
 \end{itemize}
 \end{preuve}
+\ifenseignant % --- méthode / astuce (version enseignant) ---
+\begin{astuce}
+\textbf{Limites trigonométriques avec un coefficient.} Pour $k\neq 0$, on se ramène à la limite usuelle en faisant apparaître $kx$ au dénominateur :
+\[\f{\sin(kx)}{x}=k\times\f{\sin(kx)}{kx}\quad\text{donc}\quad \limite{x}{0}{\f{\sin(kx)}{x}=k}.\]
+Exemple : $\f{\sin 3x}{\sin 5x}=\f{\sin 3x}{3x}\times\f{5x}{\sin 5x}\times\f{3}{5}$, donc \limite{x}{0}{\f{\sin 3x}{\sin 5x}=\f{3}{5}}.
+\end{astuce}
+\begin{methode}[ : changement de variable]
+Pour calculer une limite qui ne se ramène pas directement à une limite usuelle, on pose une nouvelle variable $X$ (par exemple $X=\f{1}{x}$ ou $X=x-a$), on détermine la limite de $X$, puis on applique la limite d'une fonction composée.
+\par Exemple : pour \limite{x}{+\infty}{x\sin\f{1}{x}}, on pose $X=\f{1}{x}$ ; quand $x\to+\infty$, $X\to 0^+$ et $x\sin\f{1}{x}=\f{\sin X}{X}$. Donc \limite{x}{+\infty}{x\sin\f{1}{x}=1}.
+\end{methode}
+\fi
 \subsection{Opérations algébriques}
 \fi % --- fin cours ---
 \begin{acoller}{Opérations sur les limites}
@@ -98,6 +109,20 @@ Les cas où on ne peut pas conclure sont les formes indéterminées. Ce sont les
 \input{fig/forme_ind}
 \end{center}
 \end{acoller}
+\ifenseignant % --- méthode / astuce (version enseignant) ---
+\begin{methode}[ : limite en un réel où le dénominateur s'annule]
+Si, en $x_0$, le numérateur tend vers $\ell\neq 0$ et le dénominateur tend vers $0$ :
+\begin{itemize}
+	\item on étudie le signe du dénominateur au voisinage de $x_0$ (tableau de signes) ;
+	\item on en déduit s'il tend vers $0^+$ ou vers $0^-$, à gauche et à droite de $x_0$ ;
+	\item on conclut avec la règle des signes : la limite est $+\infty$ ou $-\infty$.
+\end{itemize}
+Si le numérateur tend aussi vers $0$ (forme \og $\f{0}{0}$\fg{}), on factorise d'abord par $(x-x_0)$.
+\end{methode}
+\begin{astuce}
+Au voisinage de $-\infty$, $x<0$ donc $\sqrt{x^2}=\lvert x\rvert=-x$. En factorisant sous une racine, on écrit par exemple, pour $x<0$ : $\sqrt{x^2+x+1}=-x\sqrt{1+\f{1}{x}+\f{1}{x^2}}$. Oublier le signe \og $-$\fg{} est l'erreur la plus fréquente.
+\end{astuce}
+\fi
 \collerici
 \consigne{Consolidation}{1.1}{
 \be \item Calcule les limites en $-\infty$ ; $+\infty$ et en $-1$ de la fonction $f$ dans chacun des cas ci-dessous :
@@ -184,6 +209,12 @@ Les résultats des propriétés précédentes sont valables pour les cas de limi
 \begin{preuve}
 Les trois premiers résultats sont admis en Terminale D. Le dernier se déduit du théorème des gendarmes : $\lvert f(x)-\ell\rvert\leq g(x)$ équivaut à $\ell-g(x)\leq f(x)\leq \ell+g(x)$, et les deux fonctions qui encadrent $f$ tendent vers $\ell$ en $a$.
 \end{preuve}
+\ifenseignant % --- méthode / astuce (version enseignant) ---
+\begin{methode}[ : limite d'une fonction contenant $\sin$ ou $\cos$ en l'infini]
+Les fonctions $\sin$ et $\cos$ n'ont pas de limite en l'infini. On utilise l'encadrement $-1\leq\sin x\leq 1$ (ou $-1\leq\cos x\leq 1$) pour encadrer la fonction, puis on applique un théorème de comparaison.
+\par Exemple : pour $x>0$, $-\f{1}{x}\leq\f{\sin x}{x}\leq\f{1}{x}$ et les deux bornes tendent vers $0$, donc \limite{x}{+\infty}{\f{\sin x}{x}=0}.
+\end{methode}
+\fi
 \fi % --- fin cours ---
 \consigne{Utilisation des propriétés de comparaison}{1.2}{
 \be \item Soit $f$ et $g$ deux fonctions définies sur \intervOO{0}{+\infty}
@@ -285,6 +316,16 @@ $f$ désigne une fonction d'ensemble de définition $D_f$ et $(\mathcal{C}_f)$ s
 \input{fig/branches_infinies}
 \vspace*{-0.5cm}
 \end{acoller}
+\ifenseignant % --- méthode / astuce (version enseignant) ---
+\begin{methode}[ : asymptote oblique d'une fonction rationnelle]
+Lorsque le degré du numérateur dépasse de $1$ celui du dénominateur, on effectue la division euclidienne pour écrire $f(x)=ax+b+\f{r(x)}{q(x)}$ avec \limite{x}{\pm\infty}{\f{r(x)}{q(x)}=0}. La droite d'équation $y=ax+b$ est alors asymptote oblique en $+\infty$ et en $-\infty$.
+\par Exemple : $f(x)=\f{x^2+x+1}{x-1}=x+2+\f{3}{x-1}$, donc la droite d'équation $y=x+2$ est asymptote oblique à $(\mathcal{C}_f)$.
+\end{methode}
+\begin{methode}[ : position de la courbe par rapport à une asymptote]
+On étudie le signe de $d(x)=f(x)-(ax+b)$ : si $d(x)>0$, $(\mathcal{C}_f)$ est au-dessus de l'asymptote ; si $d(x)<0$, elle est en dessous.
+\par Dans l'exemple précédent, $d(x)=\f{3}{x-1}$ : $(\mathcal{C}_f)$ est au-dessus de la droite pour $x>1$ et en dessous pour $x<1$.
+\end{methode}
+\fi
 \consigne{Réinvestissement}{1.4}{
 \be \item Dans chacun des cas ci-dessous, détermine les asymptotes éventuelles à la courbe représentative $(\mathcal{C}_f)$ de la fonction $f$.
 \begin{tasks}(2)
@@ -355,6 +396,16 @@ Soit $f$ une fonction numérique d'ensemble de définition $D_f$ non définie en
 \par est continue en $x_0$. On l'appelle \textbf{prolongement par continuité} de $f$ en $x_0$.
 \end{itemize}
 \end{definition}\\\\
+\ifenseignant % --- méthode / astuce (version enseignant) ---
+\begin{methode}[ : prolonger une fonction par continuité en $x_0$]
+\begin{enumerate}
+	\item Vérifier que $x_0\notin D_f$ et que $f$ est définie au voisinage de $x_0$.
+	\item Calculer \limite{x}{x_0}{f(x)} (souvent une forme \og $\f{0}{0}$\fg{} à lever).
+	\item Si cette limite est un réel $\ell$, définir $g(x)=f(x)$ pour $x\in D_f$ et $g(x_0)=\ell$.
+\end{enumerate}
+Si la limite est infinie, ou si les limites à gauche et à droite sont différentes, $f$ n'est pas prolongeable par continuité en $x_0$.
+\end{methode}
+\fi
 \fi % --- fin cours ---
 \begin{exemple}
 Soit $f$ la fonction définie par $f(x)=\F{1-\sqrt{1-x^2}}{x}$
@@ -369,7 +420,7 @@ Soit $f$ la fonction définie par $f(x)=\F{1-\sqrt{1-x^2}}{x}$
 	\item $h(x)=f(x)$ si $x\in D_f$ et $h(0)=0$.\ee
 \ee
 \end{corrigeprof}
-\vspace*{-1cm}
+%\vspace*{-1cm}
 \ifenseignant % --- cours (absent de la version élève) ---
 \subsection{Continuité sur un intervalle}
 \subsubsection{Continuité en un point}%\vspace*{-0.3cm}
@@ -391,6 +442,15 @@ Interprétation graphique à donner : $f$ est continue sur un intervalle lorsqu'
 		\item $f$ est continue en $x_0$ si et seulement si $f$ est continue à gauche et à droite en $x_0$, c'est-à-dire $f$ est définie en $x_0$ et \limite{x}{x_0\\x<x_0}{f(x)}=\limite{x}{x_0\\x>x_0}{f(x)=f(x_0)}.
 	\end{itemize}
 \end{definition}%\vspace*{-0.5cm}
+\ifenseignant % --- méthode / astuce (version enseignant) ---
+\begin{methode}[ : continuité d'une fonction définie par morceaux en $x_0$]
+\begin{enumerate}
+	\item Calculer $f(x_0)$ avec l'expression valable en $x_0$.
+	\item Calculer la limite à gauche et la limite à droite de $f$ en $x_0$, chacune avec l'expression valable de ce côté.
+	\item Conclure : $f$ est continue en $x_0$ si et seulement si ces deux limites sont égales à $f(x_0)$.
+\end{enumerate}
+\end{methode}
+\fi
 \fi % --- fin cours ---
 \consigne{Application}{1.6}{
 Étudie la continuité de chacune des fonctions suivantes en $x_0$.
@@ -637,6 +697,15 @@ intervalle $I$. Le tableau ci-dessous précise $f(I)$ suivant la nature de $I$ e
 \begin{preuve}
 L'existence vient du théorème des valeurs intermédiaires. Pour l'unicité, supposons $f$ strictement croissante et soient $x_1<x_2$ deux solutions : on aurait $f(x_1)<f(x_2)$, c'est-à-dire $0<0$, ce qui est absurde. Le cas décroissant est analogue.
 \end{preuve}
+\ifenseignant % --- méthode / astuce (version enseignant) ---
+\begin{methode}[ : encadrer la solution $\alpha$ d'une équation $f(x)=0$]
+\textbf{Balayage.} À la calculatrice (mode tableau), on calcule $f(x)$ avec un pas de $0{,}1$ sur l'intervalle connu et on repère où $f$ change de signe ; on recommence avec un pas de $0{,}01$ sur ce nouvel intervalle, et ainsi de suite.
+\par \textbf{Dichotomie.} Si $\alpha\in\intervOO{a}{b}$, on calcule $f\big(\f{a+b}{2}\big)$ : selon son signe, $\alpha$ est dans la moitié gauche ou dans la moitié droite. On répète jusqu'à obtenir la précision voulue (l'amplitude est divisée par $2$ à chaque étape).
+\end{methode}
+\begin{astuce}
+Pour une équation $f(x)=k$ (ou $f(x)=g(x)$), on étudie la fonction $h=f-k$ (ou $h=f-g$) et on se ramène à l'équation $h(x)=0$. C'est ce que l'on fait à la consigne 1.14 avec $h(x)=f(x)-x$.
+\end{astuce}
+\fi
 \fi % --- fin cours ---
 \consigne{Application}{1.11}{
 Dans chacun des cas, démontre que l'équation $(E)$ admet une solution unique dans $I$.
@@ -696,6 +765,16 @@ Tout élément de $f(I)$ a donc un unique antécédent dans $I$ : $g$ est une bi
 \begin{preuve}
 Le premier point est la consigne 1.12 ; la continuité de $f^{-1}$ est admise. Sens de variation (cas $f$ strictement croissante) : soient $y_1<y_2$ dans $f(I)$, $x_1=f^{-1}(y_1)$ et $x_2=f^{-1}(y_2)$. Si on avait $x_1\geq x_2$, on aurait $f(x_1)\geq f(x_2)$, soit $y_1\geq y_2$ : absurde. Donc $f^{-1}(y_1)<f^{-1}(y_2)$.
 \end{preuve}
+\ifenseignant % --- méthode / astuce (version enseignant) ---
+\begin{methode}[ : montrer que $f$ réalise une bijection de $I$ sur $J$]
+\begin{enumerate}
+	\item Justifier que $f$ est continue sur $I$.
+	\item Justifier que $f$ est strictement monotone sur $I$ (signe de $f'$ ou tableau de variations).
+	\item Déterminer $J=f(I)$ à l'aide du tableau des images d'intervalles (valeurs aux bornes ou limites).
+\end{enumerate}
+Pour montrer qu'une fonction n'est pas bijective, il suffit de trouver un réel ayant au moins deux antécédents (ou aucun).
+\end{methode}
+\fi
 
 \fi % --- fin cours ---
 \consigne{Réinvestissement}{1.13}{
@@ -849,6 +928,12 @@ Soit $a$ et $b$, deux éléments de $\R^+$ et $n$ et $p$ deux éléments de $\N\
 \begin{preuve}
 Toutes ces égalités se démontrent de la même façon : deux réels positifs dont les puissances $n$\up{ièmes} sont égales sont égaux. Par exemple, $\big(\sqrt[n]{a}\sqrt[n]{b}\big)^n=\big(\sqrt[n]{a}\big)^n\big(\sqrt[n]{b}\big)^n=ab$ et $\sqrt[n]{a}\sqrt[n]{b}\geq 0$, donc $\sqrt[n]{a}\sqrt[n]{b}=\sqrt[n]{ab}$. De même, $\Big(\sqrt[n]{\sqrt[p]{a}}\Big)^{np}=\Big(\big(\sqrt[n]{\sqrt[p]{a}}\big)^{n}\Big)^p=\big(\sqrt[p]{a}\big)^p=a$, donc $\sqrt[n]{\sqrt[p]{a}}=\sqrt[np]{a}$.
 \end{preuve}
+\ifenseignant % --- méthode / astuce (version enseignant) ---
+\begin{astuce}
+\textbf{Comparer des racines d'indices différents.} On les élève à une même puissance, multiple commun des indices. Exemple : $\big(\sqrt[3]{3}\big)^6=3^2=9$ et $\big(\sqrt{2}\big)^6=2^3=8$ ; comme $9>8$ et que les deux nombres sont positifs, $\sqrt[3]{3}>\sqrt{2}$.
+\par \textbf{Simplifier.} On écrit chaque racine sous forme de puissance rationnelle ($\sqrt[n]{a^p}=a^{\f{p}{n}}$) puis on applique les règles de calcul sur les puissances.
+\end{astuce}
+\fi
 \fi % --- fin cours ---
 \consigne{Réinvestissement}{1.15}{
 \par Simplifie les écritures suivantes :
