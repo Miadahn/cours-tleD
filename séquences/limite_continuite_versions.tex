@@ -286,7 +286,7 @@ Propriété admise. Faire remarquer aux élèves que dans la consigne 1.3 les r�
 		\item[$\bullet$] Si $f$ n'est pas minorée sur \intervOO{a}{b}, alors \limite{x}{a\\x>a}{f(x)=-\infty}.
 	\end{itemize}
 \end{propriete}
-\subsubsection{Limite d'une fonction décroissante sur un intervalle ouvert}\vspace*{-0.3cm}
+\subsubsection{Limite d'une fonction décroissante sur un intervalle ouvert}
 \begin{propriete}
 	Soit $f$, une fonction décroissante sur un intervalle \intervOO{a}{b}, $(a\in \R$, $b\in \R$ et $a<b$).
 	\begin{itemize}
@@ -314,7 +314,6 @@ $f$ désigne une fonction d'ensemble de définition $D_f$ et $(\mathcal{C}_f)$ s
 	\textbf{\textsf{\uline{Organigramme d'étude d'une branche infinie.}}}
 \end{center}
 \input{fig/branches_infinies}
-\vspace*{-0.5cm}
 \end{acoller}
 \begin{acoller}{Illustration des branches infinies}
 \input{fig/branches_infinies_illustrations}
@@ -398,7 +397,7 @@ Soit $f$ une fonction numérique d'ensemble de définition $D_f$ non définie en
 	\end{cases}}$
 \par est continue en $x_0$. On l'appelle \textbf{prolongement par continuité} de $f$ en $x_0$.
 \end{itemize}
-\end{definition}\\\\
+\end{definition}
 \ifenseignant % --- méthode / astuce (version enseignant) ---
 \begin{methode}[ : prolonger une fonction par continuité en $x_0$]
 \begin{enumerate}
@@ -480,7 +479,7 @@ Interprétation graphique à donner : $f$ est continue sur un intervalle lorsqu'
 \begin{definition}
 Soit $I$, un intervalle de \R.
 \par On dit qu'une fonction $f$ est continue sur $I$, si elle est continue en tout élément de $I$.
-\end{definition}\\
+\end{definition}
 \begin{exemple}[s]
 \begin{itemize}
 	\item Les fonctions $x\longmapsto \sin x$ et $x\longmapsto \cos x$ sont continues sur \R.
@@ -499,7 +498,7 @@ Soit $I$, un intervalle de \R.
 \item Si $f$ est continue sur $I$ et $f\geq 0$ sur $I$, alors la fonction $\sqrt{f}$ est continue sur $I$.
 \item Si $f$ est continue sur $I$, et $g$ est continue sur un intervalle contenant $f(I)$, alors la fonction $g\circ f$ est continue sur $I$.
 \end{itemize}
-\end{propriete}\\
+\end{propriete}
 \begin{preuve}
 Ces résultats découlent des opérations sur les limites. Par exemple, si $f$ et $g$ sont continues en $x_0\in I$, alors \limite{x}{x_0}{\big(f+g\big)(x)=f(x_0)+g(x_0)=(f+g)(x_0)}, donc $f+g$ est continue en $x_0$. Pour la composée, on utilise la limite d'une fonction composée : \limite{x}{x_0}{f(x)=f(x_0)} et \limite{X}{f(x_0)}{g(X)=g\big(f(x_0)\big)}.
 \end{preuve}
@@ -511,7 +510,7 @@ Dans le fichier d'origine, le dernier point indiquait « la fonction $f\circ g$ 
 			\item Toute fonction polynôme est continue sur \R.
 			\item Toute fonction rationnelle est continue sur son ensemble de définition.
 	\end{itemize}
-\end{exemple}\vspace*{-0.5cm}
+\end{exemple}
 \fi % --- fin cours ---
 \consigne{Réinvestissement}{1.7}{
  Étudie la continuité de $f$ sur son ensemble de définition dans chacun des cas suivants :
@@ -585,7 +584,7 @@ Au 2.a, préciser que $x_0\neq a$ et $x_0\neq b$ puisque $f(a)\neq 0$ et $f(b)\n
 \lignesreponse{14}
 \fi
 \ifenseignant % --- cours (absent de la version élève) ---
-\subsubsection{Théorème des valeurs intermédiaires}\vspace*{-0.3cm}
+\subsubsection{Théorème des valeurs intermédiaires}
 \fi % --- fin cours ---
 \begin{acoller}{Théorème des valeurs intermédiaires}
 \begin{propriete}
@@ -617,11 +616,11 @@ Au 2.a, préciser que $x_0\neq a$ et $x_0\neq b$ puisque $f(a)\neq 0$ et $f(b)\n
 		\draw node[below left]{$O$};
 	\end{tikzpicture}
 %\end{minipage}
-\end{propriete}\vspace*{-0.3cm}
+\end{propriete}
 \end{acoller}
 \collerici
 \ifenseignant % --- cours (absent de la version élève) ---
-\subsubsection{Conséquences du théorème des valeurs intermédiaires}\vspace*{-0.3cm}
+\subsubsection{Conséquences du théorème des valeurs intermédiaires}
 \begin{propriete}[s]
 	Soit $f$, une fonction continue sur un intervalle $I$.
 \begin{itemize}
@@ -650,14 +649,13 @@ Le théorème des valeurs intermédiaires donne l'existence mais pas l'unicité.
 \ifenseignant % --- cours (absent de la version élève) ---
 \subsection{Fonction continue et monotone}
 \subsubsection{Sens de variation d'une fonction continue}
-\vspace*{-0.5cm}
 \begin{propriete}[s]
 	Soit $f$ une fonction continue sur un intervalle $I$ contenant deux réels $a$ et $b$ tel que $a<b$.
 	\begin{itemize}
 		\item Si $f$ est continue sur l'intervalle \intervFF{a}{b}, alors le sens de variation de $f$ sur \intervFF{a}{b} est celui de $f$ sur \intervOO{a}{b}.
 		\item Si $f$ est continue sur un intervalle de type \intervOF{-\infty}{b}, \intervFO{a}{+\infty}, \intervOF{a}{b} ou \intervFO{a}{b}, on obtient un résultat analogue sur cet intervalle.
 	\end{itemize}
-\end{propriete}\vspace*{-0.3cm}
+\end{propriete}
 \subsubsection{Image d'un intervalle par une fonction continue et monotone}
 \fi % --- fin cours ---
 \begin{acoller}{Image d'un intervalle par une fonction continue et strictement monotone}
@@ -898,7 +896,7 @@ Soit $x$ et $y$, deux nombres réels positifs et $n$, un entier supérieur ou é
 	\item \limite{x}{+\infty}{\sqrt[n]{x}=+\infty}
 \end{itemize}
 
-\end{propriete}\\
+\end{propriete}
 \fi % --- fin cours ---
 \begin{acoller}{Équation $x^n=a$}
 \begin{remark}
