@@ -1,0 +1,76 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Encadrés du cours au modèle du cours de 2nde S (fiche SA2, séq. 3-5) :
+% mdframed avec une barre verticale de 1 mm à gauche, de la couleur du
+% type d'encadré, et l'étiquette (Définition, Propriété…) dans une
+% ovalbox, centrée verticalement dans la marge de gauche.
+%
+% À charger APRÈS outils_versions.tex ; mdframed doit être chargé avec
+% framemethod=tikz :  \PassOptionsToPackage{framemethod=tikz}{mdframed}
+% avant \input{outils_versions}.
+%
+% Les environnements gardent leur syntaxe :
+%   \begin{definition} ... \end{definition}
+%   \begin{propriete}[s] ...          (pluriel : « Propriétés »)
+%   \begin{methode}[ : titre] ...     (titre souligné en tête d'encadré)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{fancybox}
+\usepackage{xstring}
+\usetikzlibrary{calc}
+\definecolor{bleuC}{RGB}{20,60,170}
+\definecolor{rougeA}{RGB}{190,30,45}
+\definecolor{orangeI}{RGB}{220,140,0}
+\definecolor{vertO}{RGB}{0,120,70}
+\definecolor{violetE}{RGB}{110,40,140}
+\definecolor{grisD}{RGB}{90,90,90}
+\makeatletter
+% Étiquette dans la marge gauche, centrée sur la hauteur du morceau d'encadré
+\newcommand{\coursextra}[2]{\node[overlay,anchor=east,text=#2,font=\small\bfseries,inner sep=0pt,align=right]
+	at ($(O)!0.5!(O|-P)+(-2.5mm,0)$) {\ovalbox{#1}};}
+\mdfdefinestyle{cours2nde}{topline=false,bottomline=false,rightline=false,leftline=true,
+	usetwoside=false,linewidth=1mm,leftmargin=2.5cm,rightmargin=0pt,innerleftmargin=6pt,innerrightmargin=0pt,
+	innertopmargin=3pt,innerbottommargin=3pt,skipabove=5pt,skipbelow=5pt}
+% Version élève : aucun encadré coupé entre deux pages (découpe des fiches)
+\ifenseignant\else\mdfapptodefinestyle{cours2nde}{nobreak=true}\fi
+% \begin{cours}{Étiquette}{couleur}{titre souligné (facultatif)}
+\newenvironment{cours}[3]{\par\Needspace{3\baselineskip}%
+	\begin{mdframed}[style=cours2nde,linecolor=#2,
+		singleextra={\coursextra{#1}{#2}},firstextra={\coursextra{#1}{#2}},
+		secondextra={\coursextra{#1}{#2}},middleextra={\coursextra{#1}{#2}}]%
+	\setlist{topsep=2pt,itemsep=1pt,parsep=0pt,partopsep=0pt}%
+	\if\relax\detokenize{#3}\relax\else{\bfseries\uline{#3}}\par\smallskip\fi}
+	{\end{mdframed}}
+% \boitecoursdeux{environnement}{Étiquette}{couleur} : (re)définit un
+% environnement du cours ; argument optionnel : s (pluriel), « : titre »
+% ou « (précision) » (titre souligné).
+\newcommand{\boitecoursdeux}[3]{%
+	\expandafter\let\csname #1\endcsname\relax
+	\expandafter\let\csname end#1\endcsname\relax
+	\newenvironment{#1}[1][]{%
+		\def\bc@opt{##1}%
+		\IfStrEq{##1}{s}{\def\bc@lab{#2s}\def\bc@tit{}}{%
+			\def\bc@lab{#2}%
+			\IfBeginWith{##1}{ : }{\StrGobbleLeft{##1}{3}[\bc@tit]}{\def\bc@tit{##1}}}%
+		\edef\bc@go{\noexpand\cours{\unexpanded\expandafter{\bc@lab}}{#3}{\unexpanded\expandafter{\bc@tit}}}%
+		\bc@go}%
+		{\endcours}}
+\makeatother
+\boitecoursdeux{definition}{Définition}{bleuC}
+\boitecoursdeux{propriete}{Propriété}{rougeA}
+\boitecoursdeux{exemple}{Exemple}{violetE}
+\boitecoursdeux{remarque}{Remarque}{vertO}
+\boitecoursdeux{remark}{Remarque}{vertO}
+\boitecoursdeux{methode}{Méthode}{orangeI}
+\boitecoursdeux{astuce}{Astuce}{orangeI}
+% Blocs propres à la version enseignant, dans le même style
+\RenewEnviron{corrigeprof}[1][6]{%
+	\ifenseignant
+	\begin{cours}{Corrigé}{vertO!70!black}{}\BODY\end{cours}%
+	\else\lignesreponse{#1}\fi}
+\RenewEnviron{preuve}{%
+	\ifenseignant
+	\begin{cours}{Démonstration}{grisD}{}\BODY\hfill$\square$\end{cours}%
+	\fi}
+\RenewEnviron{noteprof}{%
+	\ifenseignant
+	\begin{cours}{Note péda.}{bleuC!60}{}\small\BODY\end{cours}%
+	\fi}
