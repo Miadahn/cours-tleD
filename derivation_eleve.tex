@@ -74,7 +74,10 @@
 %%%%%%%%%%%%%%%%%%%% Version (enseignant / élève) %%%%%%%%%%%%%%%%%%%%
 \newif\ifenseignant
 \enseignantfalse
+\PassOptionsToPackage{framemethod=tikz}{mdframed}
 \input{outils_versions}
+% Encadrés au modèle du cours de 2nde S
+\input{outils_cours2nde}
 \rfoot{\footnotesize{\fontfamily{ugq}\selectfont\nomversion}}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{document}
